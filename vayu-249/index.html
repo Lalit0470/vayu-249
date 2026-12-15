@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAYU-249 — India’s Sub-250g 5-Inch Consumer FPV Drone | Hardware Case Study</title>
+  <meta name="description" content="Mechanical Product Design & DFM Case Study by Lalit Kumar: Engineering a sub-250g DGCA Nano-exempt 5-inch consumer FPV drone for Indian terrain, heat, and repairability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="VAYU-249 Home">
+        <span class="brand-mark">V249</span>
+        <span class="brand-text">VAYU-249</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#india-gap">India Gap</a>
+        <a href="#weight-budget">244g Budget</a>
+        <a href="#cad-inspector">CAD &amp; Section</a>
+        <a href="#dfm-tooling">DFM &amp; Tooling</a>
+        <a href="#tolerance">Tolerance</a>
+        <a href="#bom">BOM</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#weight-budget" id="nav-weight-pill" class="weight-pill is-nano" title="Live configured All-Up Weight vs 249.0g DGCA Nano limit">
+          <span class="pill-dot"></span>
+          <span id="nav-weight-text">244.0 g · NANO EXEMPT</span>
+        </a>
+        <a href="https://www.linkedin.com/in/-lalit/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+          Lalit Kumar ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">INDIA-FIRST HARDWARE CASE STUDY &nbsp;•&nbsp; SUB-250G DGCA NANO CLASS</div>
+          <h1>VAYU-249 — India’s Sub-250g 5-Inch Consumer FPV Drone.</h1>
+          <p class="hero-subtitle">
+            Bridging India’s DGFT drone import vacuum with Class-A injection-molded dust &amp; heat protection,
+            60-second solder-free arm swaps, and Walksnail 4K/HD digital video — engineered strictly under
+            <strong>249.0 g</strong>.
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">ALL-UP WEIGHT (AUW)</span>
+              <span class="kpi-value accent-cyan" id="hero-auw-val">244.0 g</span>
+              <span class="kpi-sub" id="hero-auw-sub">5.0 g Nano safety margin</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">DEADCAT WHEELBASE</span>
+              <span class="kpi-value">214.6 mm</span>
+              <span class="kpi-sub">Zero props in 155° FOV</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">FIELD ARM SWAP</span>
+              <span class="kpi-value">60 sec</span>
+              <span class="kpi-sub">PA66-CF30 arm · 2× M2 + plug</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">TARGET RETAIL (INDIA)</span>
+              <span class="kpi-value">₹29,999</span>
+              <span class="kpi-sub">Walksnail HD BNF / RTF</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#cad-inspector" class="btn-primary">Inspect Cross-Section &amp; CAD</a>
+            <a href="#weight-budget" class="btn-secondary">Explore 244g Trade-Offs</a>
+          </div>
+        </div>
+
+        <!-- Interactive Top-Down Deadcat SVG Blueprint -->
+        <div class="hero-blueprint-card">
+          <div class="card-topbar">
+            <span class="mono-tag">REV 1.0 &nbsp;//&nbsp; TOP-DOWN MASTER SKETCH (MM)</span>
+            <span class="mono-tag cyan">SCALE 1:1 GEOMETRY</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="hero-deadcat-svg" viewBox="-175 -155 350 310" role="img" aria-label="Interactive VAYU-249 Deadcat Top-Down CAD Blueprint">
+              <defs>
+                <pattern id="cad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="0.6" />
+                </pattern>
+                <radialGradient id="prop-wash" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(56,189,248,0.04)" />
+                  <stop offset="85%" stop-color="rgba(56,189,248,0.12)" />
+                  <stop offset="100%" stop-color="rgba(56,189,248,0.28)" />
+                </radialGradient>
+                <linearGradient id="fov-cone" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="rgba(16,185,129,0.26)" />
+                  <stop offset="100%" stop-color="rgba(16,185,129,0.02)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Background CAD Grid & Axes -->
+              <rect x="-175" y="-155" width="350" height="310" fill="url(#cad-grid)" />
+              <line x1="-170" y1="0" x2="170" y2="0" stroke="rgba(148,163,184,0.22)" stroke-width="0.6" stroke-dasharray="4 3" />
+              <line x1="0" y1="-150" x2="0" y2="150" stroke="rgba(148,163,184,0.22)" stroke-width="0.6" stroke-dasharray="4 3" />
+
+              <!-- 155 deg Unobstructed Walksnail Camera FOV Cone (Forward = -Y in SVG!) -->
+              <path d="M 0,-36 L -150,-148 L 150,-148 Z" fill="url(#fov-cone)" stroke="rgba(16,185,129,0.45)" stroke-width="0.8" stroke-dasharray="3 2" />
+              <text x="0" y="-138" text-anchor="middle" fill="#10B981" font-size="6.5" font-family="JetBrains Mono, monospace">155° CAMERA FOV — PROP FREE</text>
+
+              <!-- 4x Ø127mm (r=63.5) 5-inch Prop Discs -->
+              <!-- Front Left (-92, -64) & Front Right (+92, -64) -->
+              <circle cx="-92" cy="-64" r="63.5" fill="url(#prop-wash)" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="4 3" />
+              <circle cx="92" cy="-64" r="63.5" fill="url(#prop-wash)" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="4 3" />
+              <!-- Rear Left (-74, +72) & Rear Right (+74, +72) -->
+              <circle cx="-74" cy="72" r="63.5" fill="url(#prop-wash)" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="4 3" />
+              <circle cx="74" cy="72" r="63.5" fill="url(#prop-wash)" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="4 3" />
+
+              <!-- 4x Sculpted PA66-CF30 Molded Tapered Arms (Zero Carbon Weave) -->
+              <g stroke="#38BDF8" stroke-opacity="0.55" stroke-width="0.9" fill="#182235">
+                <!-- FL Arm -->
+                <polygon points="-17,-12 -9,-23 -95,-59 -87,-69" />
+                <!-- FR Arm -->
+                <polygon points="17,-12 9,-23 95,-59 87,-69" />
+                <!-- RL Arm -->
+                <polygon points="-15,12 -7,23 -77,67 -69,77" />
+                <!-- RR Arm -->
+                <polygon points="15,12 7,23 77,67 69,77" />
+              </g>
+
+              <!-- PA66-GF30 Lower Hub & PC/ABS Tapered Canopy (44mm -> 36mm width) -->
+              <path d="M -18,-36 L 18,-36 L 22,-18 L 22,16 L 18,38 L -18,38 L -22,16 L -22,-18 Z"
+                    fill="#0F172A" stroke="#38BDF8" stroke-width="1.4" />
+              <!-- Inner 25.5x25.5 AIO / 30x30 VTX Keep-Out -->
+              <rect x="-15" y="-15" width="30" height="30" rx="2" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.55)" stroke-width="0.8" />
+              <!-- NACA Front Cooling Scoop & Camera Pod -->
+              <rect x="-8" y="-39" width="16" height="8" rx="1.5" fill="#1E293B" stroke="#10B981" stroke-width="1" />
+              <!-- Rear GPS Pocket -->
+              <rect x="-8" y="21" width="16" height="12" rx="1.5" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-width="0.8" />
+
+              <!-- 2004 Motors (Ø24.5mm -> r=12.25) -->
+              <g fill="#0B1220" stroke="#94A3B8" stroke-width="1.1">
+                <circle cx="-92" cy="-64" r="12.25" />
+                <circle cx="92" cy="-64" r="12.25" />
+                <circle cx="-74" cy="72" r="12.25" />
+                <circle cx="74" cy="72" r="12.25" />
+              </g>
+              <g fill="#38BDF8">
+                <circle cx="-92" cy="-64" r="2.5" />
+                <circle cx="92" cy="-64" r="2.5" />
+                <circle cx="-74" cy="72" r="2.5" />
+                <circle cx="74" cy="72" r="2.5" />
+              </g>
+
+              <!-- Dimension Callouts -->
+              <g fill="#94A3B8" font-size="5.8" font-family="JetBrains Mono, monospace">
+                <text x="92" y="-81" text-anchor="middle">FL/FR (±92, +64)</text>
+                <text x="74" y="92" text-anchor="middle">RL/RR (±74, -72)</text>
+                <text x="98" y="3.5" text-anchor="start" fill="#38BDF8">10.19 mm</text>
+                <text x="98" y="10.5" text-anchor="start">tip gap</text>
+              </g>
+              <line x1="92" y1="-1" x2="92" y2="9" stroke="#38BDF8" stroke-width="0.9" />
+
+              <!-- Interactive Hotspot Pins -->
+              <g class="svg-hotspot is-active" data-hotspot="canopy" tabindex="0" role="button" aria-label="Inspect Class-A PC/ABS Canopy and Cooling">
+                <circle cx="0" cy="-28" r="7.5" class="hs-ring" />
+                <circle cx="0" cy="-28" r="3.2" class="hs-core" />
+              </g>
+              <g class="svg-hotspot" data-hotspot="arm" tabindex="0" role="button" aria-label="Inspect 60-Second Modular Carbon Arm">
+                <circle cx="-55" cy="-43" r="7.5" class="hs-ring" />
+                <circle cx="-55" cy="-43" r="3.2" class="hs-core" />
+              </g>
+              <g class="svg-hotspot" data-hotspot="hub" tabindex="0" role="button" aria-label="Inspect PA66-GF30 Lower Hub and Labyrinth Seal">
+                <circle cx="0" cy="0" r="7.5" class="hs-ring" />
+                <circle cx="0" cy="0" r="3.2" class="hs-core" />
+              </g>
+              <g class="svg-hotspot" data-hotspot="gps" tabindex="0" role="button" aria-label="Inspect Rear M10 GPS RF-Clear Pocket">
+                <circle cx="0" cy="27" r="7.5" class="hs-ring" />
+                <circle cx="0" cy="27" r="3.2" class="hs-core" />
+              </g>
+              <g class="svg-hotspot" data-hotspot="motor" tabindex="0" role="button" aria-label="Inspect 2004 Motor and 5-inch Bi-Blade Prop">
+                <circle cx="92" cy="-64" r="7.5" class="hs-ring" />
+                <circle cx="92" cy="-64" r="3.2" class="hs-core" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Hotspot Detail Box -->
+          <div class="hotspot-readout" id="hero-hotspot-readout">
+            <div class="hotspot-header">
+              <span class="hotspot-badge" id="hs-badge">SUBSYSTEM 01</span>
+              <span class="hotspot-mass" id="hs-mass">10.5 g</span>
+            </div>
+            <h3 id="hs-title">Class-A Thin-Wall PC/ABS Canopy + NACA Scoop</h3>
+            <p id="hs-desc">
+              1.15 mm nominal wall with 0.65 mm sink-free ribs. Front NACA scoop directs 45°C summer airflow straight across the Walksnail VTX heatsink and exhausts out the rear low-pressure grille.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: India Market Gap & Competitive Landscape -->
+    <section id="india-gap" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 / MARKET RESEARCH &amp; PROBLEM DEFINITION</span>
+          <h2>Why Indian 5-Inch Consumer Drones Are Broken Today</h2>
+          <p class="section-lead">
+            Under India’s DGFT import ban, foreign ready-to-fly drones are prohibited while components remain free to import.
+            That left a massive gap between ₹1.2L grey-market DJI units and raw hobby kits built for tinkering.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="glass-card problem-card">
+            <span class="card-num">01</span>
+            <h3>DGFT CBU Import Vacuum</h3>
+            <p>
+              Pre-built foreign consumer &amp; BNF drones are banned from import, causing customs seizures and inflated grey-market pricing (₹1.1L+ for DJI Avata 2) with zero local warranty or parts.
+            </p>
+          </article>
+          <article class="glass-card problem-card">
+            <span class="card-num">02</span>
+            <h3>Indian Dust vs. 45°C Heat</h3>
+            <p>
+              Open carbon frames suck unpaved field silt straight onto FC gyros and ESCs. Conversely, closed 3D-printed TPU pods overheat Walksnail/DJI digital VTX units in 45°C Indian summers.
+            </p>
+          </article>
+          <article class="glass-card problem-card">
+            <span class="card-num">03</span>
+            <h3>2-Hour Soldering Crash Wall</h3>
+            <p>
+              5-inch quads crash hard. Standard frames force beginners to desolder tiny ESC pads after a snapped arm — where one stray solder bridge fries an ₹8,000 AIO flight stack.
+            </p>
+          </article>
+          <article class="glass-card problem-card">
+            <span class="card-num">04</span>
+            <h3>The 250g DGCA Regulatory Cliff</h3>
+            <p>
+              Standard 5-inch builds weigh 550–700 g (Micro class), triggering mandatory Type Certificate &amp; UIN hurdles. Beating <strong>249.0 g</strong> unlocks DGCA Nano-class freedom.
+            </p>
+          </article>
+        </div>
+
+        <!-- Competitive Matrix -->
+        <div class="table-shell">
+          <div class="table-header-row">
+            <h3>Indian 5-Inch Competitive Landscape</h3>
+            <span class="mono-tag">WHITE SPACE: ₹29.9K – ₹34.9K SUB-250G CONSUMER 5"</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Solution / Player</th>
+                  <th>Category</th>
+                  <th>Typical India Price</th>
+                  <th>Key Strength</th>
+                  <th>Unresolved Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>VAYU-249 (This Design)</strong></td>
+                  <td><span class="tag-cyan">Sub-250g Nano 5"</span></td>
+                  <td class="mono">₹29,999 – ₹34,999</td>
+                  <td>Class-A dust-sealed shell, 45°C NACA cooling, 60s arm swap, legal Nano AUW</td>
+                  <td>Target wedge — built around freely importable standard COTS internals</td>
+                </tr>
+                <tr>
+                  <td><strong>DJI Avata 2 (Grey Market)</strong></td>
+                  <td>Global Consumer Cinewhoop</td>
+                  <td class="mono">₹1,10,000 – ₹1,40,000+</td>
+                  <td>Polished injection-molded UX, easy stabilization</td>
+                  <td>Illegal CBU import, 3× cost, proprietary parts, not true 5" flight dynamics</td>
+                </tr>
+                <tr>
+                  <td><strong>Local Custom 5" (Quadkart / Robu)</strong></td>
+                  <td>Hobby DIY / Custom BNF</td>
+                  <td class="mono">₹35,000 – ₹80,000+</td>
+                  <td>Legal local parts supply, standard Betaflight ecosystem</td>
+                  <td>Exposed PCBs, zero dust/thermal shell, soldering required per crash, &gt;550 g Micro</td>
+                </tr>
+                <tr>
+                  <td><strong>insideFPV</strong></td>
+                  <td>Indian FPV Pioneer</td>
+                  <td class="mono">₹35k–₹60k / ₹3L+ Tactical</td>
+                  <td>Early Indian consumer FPV pioneer; domestic assembly</td>
+                  <td>Shifted strategic focus toward defense/tactical FPV platforms</td>
+                </tr>
+                <tr>
+                  <td><strong>ideaForge / Garuda / IG</strong></td>
+                  <td>Enterprise / Defense OEMs</td>
+                  <td class="mono">₹3,00,000 – ₹25,00,000+</td>
+                  <td>DGCA Type-Certified scale, B2B/Agri/Defense contracts</td>
+                  <td>Zero consumer / creator 5-inch product offering</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Engineering Pivot Callout -->
+        <div class="pivot-banner">
+          <div class="pivot-badge">ENGINEERING JUDGMENT &nbsp;//&nbsp; CONCEPT PIVOT</div>
+          <div class="pivot-content">
+            <div>
+              <h3>Why We Pivoted From “B.A.M. 6S (~740 g)” → “VAYU-249 (244.0 g)”</h3>
+              <p>
+                Our initial archive concept specified <code>Xing 2207 6S</code> motors, a <code>CNHL 6S 1500mAh</code> pack (~260 g battery alone),
+                a <code>GM2 Pro</code> gimbal, and heavy 5" ducts — pushing AUW past <strong>740 g</strong> into restricted Micro-drone rules.
+                Re-architecting around <code>2004</code> motors, <code>25.5×25.5</code> 40A AIO, onboard <strong>Walksnail Avatar Mini 1S Lite</strong> (eliminating an external action cam),
+                <code>4S 750mAh</code> LiPo, and open Deadcat arms cut <strong>~500 g</strong> to beat India’s 250 g Nano ceiling while keeping a 5-inch prop disk.
+              </p>
+            </div>
+            <div class="pivot-metrics">
+              <div class="pm-item">
+                <span class="pm-old">~740 g Micro</span>
+                <span class="pm-arrow">→</span>
+                <span class="pm-new">244.0 g Nano</span>
+              </div>
+              <span class="pm-caption">67% Mass Reduction via System Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Sub-250g Weight Budget & Mass Explorer -->
+    <section id="weight-budget" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 / MASS OPTIMIZATION &amp; TRADE-OFF EXPLORER</span>
+          <h2>Gram-by-Gram Sub-250g Weight Budget</h2>
+          <p class="section-lead">
+            Every gram matters when chasing a 249.0 g legal ceiling. Toggle real hardware trade-offs below to see how
+            VTX selection, battery capacity, motor plugs, and plastic wall thickness shift total AUW across the DGCA Nano threshold.
+          </p>
+        </div>
+
+        <div class="mass-dashboard">
+          <!-- Live Gauge Header -->
+          <div class="mass-summary-bar">
+            <div class="mass-kpi">
+              <span class="mk-label">CONFIGURED AUW</span>
+              <span class="mk-val" id="wb-total-auw">244.0 g</span>
+            </div>
+            <div class="mass-kpi">
+              <span class="mk-label">MARGIN TO 249.0 G LIMIT</span>
+              <span class="mk-val" id="wb-margin">+5.0 g</span>
+            </div>
+            <div class="mass-kpi">
+              <span class="mk-label">COTS ELECTRONICS</span>
+              <span class="mk-val mono-muted" id="wb-cots-mass">181.5 g</span>
+            </div>
+            <div class="mass-kpi">
+              <span class="mk-label">NX MECHANICAL CHASSIS</span>
+              <span class="mk-val mono-muted" id="wb-chassis-mass">62.5 g</span>
+            </div>
+            <div class="mass-status-box">
+              <span class="status-pill is-nano" id="wb-status-pill">DGCA NANO EXEMPT (≤ 249g)</span>
+            </div>
+          </div>
+
+          <!-- Progress Track with 249g Threshold Marker -->
+          <div class="threshold-meter-wrap">
+            <div class="threshold-labels">
+              <span>0 g</span>
+              <span class="limit-label">249.0 g DGCA NANO CEILING</span>
+              <span>280 g</span>
+            </div>
+            <div class="threshold-track">
+              <div class="threshold-fill-group" id="wb-bar-container">
+                <div class="seg seg-battery" id="seg-battery" title="Battery"></div>
+                <div class="seg seg-motors" id="seg-motors" title="Motors (x4)"></div>
+                <div class="seg seg-chassis" id="seg-chassis" title="Mechanical Chassis"></div>
+                <div class="seg seg-electronics" id="seg-electronics" title="Electronics &amp; Props"></div>
+              </div>
+              <div class="threshold-marker" aria-hidden="true"></div>
+            </div>
+            <div class="meter-legend">
+              <span><i class="dot dot-bat"></i> Battery</span>
+              <span><i class="dot dot-mot"></i> 2004 Motors (×4)</span>
+              <span><i class="dot dot-cha"></i> NX Chassis &amp; Fasteners</span>
+              <span><i class="dot dot-ele"></i> AIO + VTX + RX/GPS/Props</span>
+            </div>
+          </div>
+
+          <!-- Interactive Trade-Off Controls -->
+          <div class="tradeoff-grid">
+            <div class="tradeoff-group">
+              <label class="tg-label">1. Digital / Analog VTX System</label>
+              <div class="option-pills" data-control="vtx">
+                <button type="button" class="opt-btn is-selected" data-val="lite" data-grams="8.5" data-label="Walksnail Avatar Mini 1S Lite V3">
+                  <span>Walksnail Mini 1S Lite</span>
+                  <strong>8.5 g</strong>
+                </button>
+                <button type="button" class="opt-btn" data-val="nano" data-grams="18.5" data-label="Walksnail Avatar HD Nano V3">
+                  <span>Walksnail HD Nano V3</span>
+                  <strong>18.5 g</strong>
+                </button>
+                <button type="button" class="opt-btn" data-val="analog" data-grams="11.0" data-label="Analog Nano VTX + Cam">
+                  <span>Analog Nano Trainer</span>
+                  <strong>11.0 g</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="tradeoff-group">
+              <label class="tg-label">2. 4S LiPo Battery Pack</label>
+              <div class="option-pills" data-control="battery">
+                <button type="button" class="opt-btn" data-val="650" data-grams="72.0" data-label="4S 650mAh High-C LiPo">
+                  <span>4S 650mAh (~10m)</span>
+                  <strong>72.0 g</strong>
+                </button>
+                <button type="button" class="opt-btn is-selected" data-val="750" data-grams="82.0" data-label="4S 750mAh High-C LiPo">
+                  <span>4S 750mAh (~13m)</span>
+                  <strong>82.0 g</strong>
+                </button>
+                <button type="button" class="opt-btn" data-val="850" data-grams="92.0" data-label="4S 850mAh High-C LiPo">
+                  <span>4S 850mAh (~15m)</span>
+                  <strong>92.0 g</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="tradeoff-group">
+              <label class="tg-label">3. Motor Quick-Disconnect Architecture</label>
+              <div class="option-pills" data-control="plugs">
+                <button type="button" class="opt-btn is-selected" data-val="micro3" data-grams="4.0" data-label="Compact 3-Pin Micro Plugs (4×)">
+                  <span>3-Pin Micro Plugs (60s Swap)</span>
+                  <strong>+4.0 g</strong>
+                </button>
+                <button type="button" class="opt-btn" data-val="mr30" data-grams="8.5" data-label="MR30 High-Current Connectors (4×)">
+                  <span>MR30 Connectors</span>
+                  <strong>+8.5 g</strong>
+                </button>
+                <button type="button" class="opt-btn" data-val="solder" data-grams="0.0" data-label="Direct Solder to AIO (No Plugs)">
+                  <span>Direct Solder (No Swap)</span>
+                  <strong>0.0 g</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="tradeoff-group">
+              <label class="tg-label">4. Class-A Canopy Wall Thickness (PC/ABS)</label>
+              <div class="option-pills" data-control="canopy">
+                <button type="button" class="opt-btn is-selected" data-val="thin" data-grams="10.5" data-label="1.15 mm Thin-Wall PC/ABS">
+                  <span>1.15 mm Thin-Wall + Ribs</span>
+                  <strong>10.5 g</strong>
+                </button>
+                <button type="button" class="opt-btn" data-val="std" data-grams="16.4" data-label="1.80 mm Standard Wall PC/ABS">
+                  <span>1.80 mm Standard Wall</span>
+                  <strong>16.4 g</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-insight-bar" id="wb-insight">
+            Baseline Spec: <strong>244.0 g AUW</strong> gives a 5.0 g manufacturing margin under DGCA’s 249.0 g Nano ceiling while keeping Walksnail HD digital video and 60-second solder-free arm swaps.
+          </div>
+
+          <!-- Full Gram-by-Gram Table -->
+          <div class="table-scroll compact-top">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Subsystem / Component</th>
+                  <th>Specification &amp; Packaging Envelope</th>
+                  <th>Type</th>
+                  <th class="num">Mass (g)</th>
+                  <th class="num">% AUW</th>
+                </tr>
+              </thead>
+              <tbody id="wb-table-body">
+                <!-- Populated dynamically by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive CAD Architecture & Master Cross-Section Inspector -->
+    <section id="cad-inspector" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 / CAD ARCHITECTURE &amp; MASTER CROSS-SECTION</span>
+          <h2>Inside the Z = 31.0 mm Stack-Up</h2>
+          <p class="section-lead">
+            Inspired by automotive Interior ER&amp;D master sections: inspect every vertical layer from the bottom
+            dust-blocking labyrinth lip up through the forced ram-air cooling tunnel to the RF-transparent GPS bay.
+          </p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="CAD Inspector Views">
+          <button type="button" class="tab-btn is-active" data-tab="tab-section" role="tab" aria-selected="true">
+            1. Master Cross-Section (Z-Stack)
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-deadcat" role="tab" aria-selected="false">
+            2. Deadcat Clearance &amp; Geometry
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-gallery" role="tab" aria-selected="false">
+            3. Siemens NX &amp; Prototype Gallery
+          </button>
+        </div>
+
+        <!-- Tab 1: Master Cross-Section -->
+        <div class="tab-panel is-active" id="tab-section">
+          <div class="inspector-layout">
+            <div class="inspector-canvas">
+              <div class="card-topbar">
+                <span class="mono-tag">CENTERLINE LONGITUDINAL SECTION (Z = 0 → 31.0 MM)</span>
+                <span class="mono-tag cyan">CLICK ANY LAYER TO INSPECT</span>
+              </div>
+              <svg id="section-svg" viewBox="0 0 720 390" role="img" aria-label="VAYU-249 Master Cross-Section Z=0 to Z=31mm">
+                <defs>
+                  <pattern id="hatch-pa66" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" />
+                  </pattern>
+                  <pattern id="hatch-carbon" width="5" height="5" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="5" stroke="rgba(56,189,248,0.45)" stroke-width="1.3" />
+                  </pattern>
+                </defs>
+
+                <!-- Z-Axis Datum Scale (padded inside viewBox so labels never clip) -->
+                <g stroke="rgba(148,163,184,0.35)" stroke-width="0.9">
+                  <line x1="78" y1="340" x2="78" y2="54" />
+                  <line x1="72" y1="340" x2="84" y2="340" />
+                  <line x1="72" y1="264" x2="84" y2="264" />
+                  <line x1="72" y1="202" x2="84" y2="202" />
+                  <line x1="72" y1="132" x2="84" y2="132" />
+                  <line x1="72" y1="58" x2="84" y2="58" />
+                </g>
+                <g fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="end">
+                  <text x="66" y="343">0.0 mm</text>
+                  <text x="66" y="267">6.5 mm</text>
+                  <text x="66" y="205">13.0 mm</text>
+                  <text x="66" y="135">23.5 mm</text>
+                  <text x="66" y="61">31.0 mm</text>
+                </g>
+
+                <!-- Layer 6: Class-A Top Canopy + NACA Scoop + GPS Bay (25.0 - 31.0mm) -->
+                <g class="sec-layer is-active" data-layer="canopy" tabindex="0">
+                  <path d="M 142,282 C 152,195 182,88 254,58 L 510,58 C 565,58 598,125 615,282 L 598,282 C 582,135 552,74 506,74 L 260,74 C 199,102 169,196 159,282 Z"
+                        fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="1.8" />
+                  <!-- NACA Front Scoop Opening -->
+                  <path d="M 152,205 L 218,180 L 218,204 L 148,225 Z" fill="#070B14" stroke="#10B981" stroke-width="1.3" stroke-dasharray="3 2" />
+                  <!-- Rear RF-Transparent M10 GPS Bay -->
+                  <rect x="485" y="84" width="84" height="32" rx="3" fill="rgba(245,158,11,0.18)" stroke="#F59E0B" stroke-width="1.4" />
+                  <text x="527" y="104" text-anchor="middle" fill="#FBBF24" font-size="10" font-family="JetBrains Mono, monospace">M10 GPS BAY</text>
+                  <text x="380" y="45" text-anchor="middle" fill="#38BDF8" font-size="10.5" font-family="JetBrains Mono, monospace">1.15 mm PC/ABS CLASS-A CANOPY + SNAP-FIT HATCH</text>
+                </g>
+
+                <!-- Layer 5: Walksnail Avatar Mini 1S Lite VTX (17.0 - 23.5mm) -->
+                <g class="sec-layer" data-layer="vtx" tabindex="0">
+                  <rect x="245" y="130" width="270" height="36" rx="4" fill="rgba(168,85,247,0.18)" stroke="#A855F7" stroke-width="1.6" />
+                  <text x="380" y="152" text-anchor="middle" fill="#E9D5FF" font-size="10.5" font-family="JetBrains Mono, monospace">WALKSNAIL MINI 1S LITE VTX (30×30)</text>
+                </g>
+
+                <!-- Layer 4: 4.0mm Forced Ram-Air Cooling Channel (13.0 - 17.0mm) -->
+                <g class="sec-layer" data-layer="cooling" tabindex="0">
+                  <rect x="225" y="172" width="335" height="26" rx="3" fill="rgba(16,185,129,0.12)" stroke="#10B981" stroke-width="1.2" stroke-dasharray="5 3" />
+                  <!-- Entry & Exit airflow arrows kept clear of centered text -->
+                  <path d="M 164,205 C 185,193 200,185 222,185" fill="none" stroke="#10B981" stroke-width="2" />
+                  <polygon points="224,185 214,181 214,189" fill="#10B981" />
+                  <path d="M 562,185 C 580,185 594,179 608,171" fill="none" stroke="#10B981" stroke-width="2" />
+                  <polygon points="610,170 599,170 603,178" fill="#10B981" />
+                  <text x="392" y="189" text-anchor="middle" fill="#34D399" font-size="10" font-family="JetBrains Mono, monospace">4.0 mm RAM-AIR COOLING CHANNEL (45°C SPEC)</text>
+                </g>
+
+                <!-- Layer 3: 25.5x25.5 40A AIO FC/ESC + BEC Power Rail (6.5 - 13.0mm) -->
+                <g class="sec-layer" data-layer="aio" tabindex="0">
+                  <rect x="250" y="204" width="260" height="44" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="1.5" />
+                  <!-- M2 Silicone Gummies -->
+                  <rect x="262" y="248" width="14" height="12" rx="2" fill="#F59E0B" opacity="0.85" />
+                  <rect x="484" y="248" width="14" height="12" rx="2" fill="#F59E0B" opacity="0.85" />
+                  <text x="380" y="223" text-anchor="middle" fill="#E0F2FE" font-size="11" font-family="JetBrains Mono, monospace">25.5×25.5 40A AIO FC/ESC</text>
+                  <text x="380" y="239" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-family="JetBrains Mono, monospace">4S (16.8V) → 9V/5V ≥2A BEC → VTX</text>
+                </g>
+
+                <!-- Layer 2: 3.5mm Carbon Arm Keyed Pocket (1.5 - 5.0mm) -->
+                <g class="sec-layer" data-layer="carbon" tabindex="0">
+                  <rect x="112" y="264" width="536" height="32" rx="2" fill="url(#hatch-carbon)" stroke="#38BDF8" stroke-width="1.5" />
+                  <!-- Dual M2 Captive Bolts positioned at arm pocket roots, clear of center label -->
+                  <rect x="180" y="255" width="8" height="65" fill="#CBD5E1" opacity="0.85" />
+                  <rect x="572" y="255" width="8" height="65" fill="#CBD5E1" opacity="0.85" />
+                  <rect x="200" y="271" width="360" height="18" rx="3" fill="rgba(7,11,20,0.88)" />
+                  <text x="380" y="284" text-anchor="middle" fill="#F8FAFC" font-size="10.2" font-family="JetBrains Mono, monospace">PA66-CF30 SCULPTED AERO ARM (X-RIBBED, HIDDEN WIRES)</text>
+                </g>
+
+                <!-- Layer 1: PA66-GF30 Lower Hub + Labyrinth Dust Lip (0 - 1.5mm) -->
+                <g class="sec-layer" data-layer="hub" tabindex="0">
+                  <path d="M 136,282 L 136,332 L 624,332 L 624,282 L 608,282 L 608,312 L 152,312 L 152,282 Z"
+                        fill="url(#hatch-pa66)" stroke="#94A3B8" stroke-width="1.6" />
+                  <!-- Labyrinth Dust Seal Callout -->
+                  <circle cx="146" cy="290" r="14" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="3 2" />
+                  <text x="380" y="355" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">PA66-GF30 LOWER HUB (1.5 mm WALL) + LABYRINTH DUST LIP</text>
+                </g>
+              </svg>
+            </div>
+
+            <aside class="inspector-sidebar">
+              <div class="layer-list" id="section-layer-buttons">
+                <button type="button" class="layer-btn is-active" data-layer="canopy">
+                  <span class="lb-z">Z: 25–31 mm</span>
+                  <strong>PC/ABS Class-A Canopy + GPS</strong>
+                </button>
+                <button type="button" class="layer-btn" data-layer="vtx">
+                  <span class="lb-z">Z: 17–23.5 mm</span>
+                  <strong>Walksnail Mini 1S Lite VTX</strong>
+                </button>
+                <button type="button" class="layer-btn" data-layer="cooling">
+                  <span class="lb-z">Z: 13–17 mm</span>
+                  <strong>4.0 mm Ram-Air Cooling Channel</strong>
+                </button>
+                <button type="button" class="layer-btn" data-layer="aio">
+                  <span class="lb-z">Z: 6.5–13 mm</span>
+                  <strong>40A AIO + Regulated BEC Rail</strong>
+                </button>
+                <button type="button" class="layer-btn" data-layer="carbon">
+                  <span class="lb-z">Z: 1.5–5.0 mm</span>
+                  <strong>PA66-CF30 Sculpted Aero Arm Root</strong>
+                </button>
+                <button type="button" class="layer-btn" data-layer="hub">
+                  <span class="lb-z">Z: 0–1.5 mm</span>
+                  <strong>PA66-GF30 Hub &amp; Labyrinth Lip</strong>
+                </button>
+              </div>
+
+              <div class="layer-detail-card" id="section-detail-card">
+                <span class="mono-tag cyan" id="sd-tag">Z = 25.0 – 31.0 MM</span>
+                <h3 id="sd-title">Class-A Thin-Wall PC/ABS Canopy + RF-Clear GPS Bay</h3>
+                <p id="sd-body">
+                  1.15 mm uniform wall with 0.65 mm internal ribs prevents A-surface sink marks. Tool-less cantilever snap-fit hatch opens USB-C &amp; bind button access without hex drivers. Internal rear bay keeps the M10 Nano GPS under RF-transparent PC/ABS instead of signal-blocking carbon fiber.
+                </p>
+                <ul class="sd-specs" id="sd-specs">
+                  <li><span>Material:</span> <strong>PC/ABS (FR-grade)</strong></li>
+                  <li><span>Draft Angle:</span> <strong>1.5° inner / 3.0° textured outer</strong></li>
+                  <li><span>Tooling:</span> <strong>2-Plate Open &amp; Shut Mold</strong></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Tab 2: Deadcat Clearance & Packaging Geometry -->
+        <div class="tab-panel" id="tab-deadcat">
+          <div class="deadcat-panel-grid">
+            <div class="deadcat-canvas-box">
+              <div class="card-topbar">
+                <span class="mono-tag">214.6 MM DEADCAT CLEARANCE VERIFICATION</span>
+                <div class="overlay-toggles">
+                  <label><input type="checkbox" id="ov-props" checked /> Prop Discs (Ø127)</label>
+                  <label><input type="checkbox" id="ov-fov" checked /> 155° FOV</label>
+                  <label><input type="checkbox" id="ov-dims" checked /> Clearances</label>
+                </div>
+              </div>
+              <svg id="deadcat-detail-svg" viewBox="-175 -150 350 300" role="img" aria-label="Deadcat Clearance Diagram">
+                <rect x="-175" y="-150" width="350" height="300" fill="url(#cad-grid)" />
+                <line x1="-170" y1="0" x2="170" y2="0" stroke="rgba(148,163,184,0.2)" stroke-dasharray="4 3" />
+                <line x1="0" y1="-145" x2="0" y2="145" stroke="rgba(148,163,184,0.2)" stroke-dasharray="4 3" />
+
+                <g id="layer-ov-fov">
+                  <path d="M 0,-36 L -145,-145 L 145,-145 Z" fill="rgba(16,185,129,0.12)" stroke="#10B981" stroke-width="1" stroke-dasharray="4 2" />
+                  <text x="0" y="-132" text-anchor="middle" fill="#10B981" font-size="6.5" font-family="JetBrains Mono, monospace">155° FOV UNOBSTRUCTED</text>
+                </g>
+
+                <g id="layer-ov-props">
+                  <circle cx="-92" cy="-64" r="63.5" fill="rgba(56,189,248,0.06)" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3" />
+                  <circle cx="92" cy="-64" r="63.5" fill="rgba(56,189,248,0.06)" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3" />
+                  <circle cx="-74" cy="72" r="63.5" fill="rgba(56,189,248,0.06)" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3" />
+                  <circle cx="74" cy="72" r="63.5" fill="rgba(56,189,248,0.06)" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3" />
+                </g>
+
+                <!-- Frame -->
+                <path d="M -18,-36 L 18,-36 L 22,-18 L 22,16 L 18,38 L -18,38 L -22,16 L -22,-18 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4" />
+                <g stroke="#64748B" stroke-width="1" fill="#1E293B">
+                  <polygon points="-16,-14 -10,-22 -96,-61 -88,-67" />
+                  <polygon points="16,-14 10,-22 96,-61 88,-67" />
+                  <polygon points="-14,14 -8,22 -78,69 -70,75" />
+                  <polygon points="14,14 8,22 78,69 70,75" />
+                </g>
+                <g fill="#0B1220" stroke="#94A3B8" stroke-width="1">
+                  <circle cx="-92" cy="-64" r="12.25" />
+                  <circle cx="92" cy="-64" r="12.25" />
+                  <circle cx="-74" cy="72" r="12.25" />
+                  <circle cx="74" cy="72" r="12.25" />
+                </g>
+
+                <g id="layer-ov-dims" fill="#F8FAFC" font-size="6.2" font-family="JetBrains Mono, monospace">
+                  <!-- Front gap -->
+                  <line x1="-28.5" y1="-64" x2="28.5" y2="-64" stroke="#10B981" stroke-width="1" />
+                  <text x="0" y="-68" text-anchor="middle" fill="#10B981">57.0 mm front gap</text>
+                  <!-- Rear gap -->
+                  <line x1="-10.5" y1="72" x2="10.5" y2="72" stroke="#38BDF8" stroke-width="1" />
+                  <text x="0" y="83" text-anchor="middle" fill="#38BDF8">21.0 mm rear gap</text>
+                  <!-- Diagonal wheelbase -->
+                  <line x1="-92" y1="-64" x2="74" y2="72" stroke="#F59E0B" stroke-width="0.9" stroke-dasharray="2 2" />
+                  <text x="0" y="4" text-anchor="middle" fill="#FBBF24">CG (0, 0) · 214.6 mm WB</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="deadcat-metrics">
+              <h3>Verified Packaging Clearances</h3>
+              <div class="metric-row">
+                <span>Front Motors (FL / FR)</span>
+                <strong>X = ±92.0 mm, Y = +64.0 mm</strong>
+              </div>
+              <div class="metric-row">
+                <span>Rear Motors (RL / RR)</span>
+                <strong>X = ±74.0 mm, Y = -72.0 mm</strong>
+              </div>
+              <div class="metric-row">
+                <span>Same-Side Prop-Tip Clearance</span>
+                <strong class="accent-cyan">10.19 mm (137.19 − 127.0)</strong>
+              </div>
+              <div class="metric-row">
+                <span>Rear Prop-to-Canopy Gap</span>
+                <strong class="accent-cyan">≥ 7.72 mm (18 mm half-width)</strong>
+              </div>
+              <div class="metric-row">
+                <span>Front Prop-to-Canopy Gap</span>
+                <strong class="accent-cyan">≥ 16.12 mm</strong>
+              </div>
+              <div class="metric-row">
+                <span>Front Prop-to-Prop Corridor</span>
+                <strong class="accent-green">57.0 mm (155° FOV Clear)</strong>
+              </div>
+              <p class="note-muted">
+                Asymmetric Deadcat geometry keeps front propellers cleanly outside the Walksnail camera cone without needing digital lens distortion cropping, while aligning the 82 g 4S battery over the geometric thrust center.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Siemens NX & Physical Prototype Gallery -->
+        <div class="tab-panel" id="tab-gallery">
+          <div class="gallery-intro">
+            <div>
+              <h3>Siemens NX CAD &amp; Physical Validation Drop-In Slots</h3>
+              <p>
+                Click <strong>Preview Local Image</strong> on any card to load your exported Siemens NX screenshot or prototype photo directly in the browser, or drop the exact filenames into <code>vayu-249/assets/</code>.
+              </p>
+            </div>
+            <span class="mono-tag cyan">READY FOR NX EXPORTS</span>
+          </div>
+
+          <div class="gallery-grid">
+            <article class="gallery-card" data-slot="0">
+              <div class="gallery-frame" id="slot-preview-0">
+                <svg viewBox="0 0 320 180" class="placeholder-svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="#0B1220" />
+                  <path d="M 40,140 L 110,45 L 220,45 L 280,140 Z" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <circle cx="95" cy="90" r="34" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1" />
+                  <circle cx="225" cy="90" r="34" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1" />
+                  <rect x="130" y="68" width="60" height="44" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.2" />
+                </svg>
+                <span class="slot-filename">assets/nx-hero-render.png</span>
+              </div>
+              <div class="gallery-meta">
+                <h4>01. Isometric Class-A &amp; All-Polymer Render</h4>
+                <p>Full Siemens NX assembly showing Top PC/ABS Canopy, PA66-GF30 Hub, 4× PA66-CF30 sculpted X-ribbed arms with hidden wires, and Walksnail packaging.</p>
+                <label class="upload-chip">
+                  Preview Local Image
+                  <input type="file" accept="image/*" class="slot-file-input" data-target="slot-preview-0" hidden />
+                </label>
+              </div>
+            </article>
+
+            <article class="gallery-card" data-slot="1">
+              <div class="gallery-frame" id="slot-preview-1">
+                <svg viewBox="0 0 320 180" class="placeholder-svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="#0B1220" />
+                  <line x1="20" y1="140" x2="300" y2="140" stroke="#64748B" stroke-width="1.5" />
+                  <rect x="70" y="96" width="180" height="22" fill="rgba(56,189,248,0.15)" stroke="#38BDF8" stroke-width="1.2" />
+                  <rect x="90" y="66" width="140" height="18" fill="rgba(168,85,247,0.18)" stroke="#A855F7" stroke-width="1.2" />
+                  <path d="M 55,138 C 65,50 95,38 160,38 C 225,38 255,50 265,138" fill="none" stroke="#10B981" stroke-width="1.4" />
+                </svg>
+                <span class="slot-filename">assets/nx-master-section.png</span>
+              </div>
+              <div class="gallery-meta">
+                <h4>02. Siemens NX Master Cross-Section</h4>
+                <p>Centerline cut verifying 1.15 mm nominal wall, 4.0 mm cooling channel, labyrinth dust seal, and snap-fit engagement.</p>
+                <label class="upload-chip">
+                  Preview Local Image
+                  <input type="file" accept="image/*" class="slot-file-input" data-target="slot-preview-1" hidden />
+                </label>
+              </div>
+            </article>
+
+            <article class="gallery-card" data-slot="2">
+              <div class="gallery-frame" id="slot-preview-2">
+                <svg viewBox="0 0 320 180" class="placeholder-svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="#0B1220" />
+                  <rect x="65" y="45" width="190" height="90" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10B981" stroke-width="1.4" />
+                  <line x1="160" y1="22" x2="160" y2="158" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <text x="160" y="95" text-anchor="middle" fill="#10B981" font-size="11" font-family="JetBrains Mono, monospace">≥ 1.5° DRAFT PASS</text>
+                </svg>
+                <span class="slot-filename">assets/nx-draft-analysis.png</span>
+              </div>
+              <div class="gallery-meta">
+                <h4>03. NX Draft &amp; Moldability Analysis</h4>
+                <p>Color-mapped pull-direction verification proving 2-plate open-and-shut moldability with zero undercuts or side-actions.</p>
+                <label class="upload-chip">
+                  Preview Local Image
+                  <input type="file" accept="image/*" class="slot-file-input" data-target="slot-preview-2" hidden />
+                </label>
+              </div>
+            </article>
+
+            <article class="gallery-card" data-slot="3">
+              <div class="gallery-frame" id="slot-preview-3">
+                <svg viewBox="0 0 320 180" class="placeholder-svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="#0B1220" />
+                  <rect x="60" y="102" width="200" height="46" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.2" />
+                  <rect x="95" y="112" width="130" height="26" rx="4" fill="#070B14" stroke="#10B981" stroke-width="1" />
+                  <text x="160" y="129" text-anchor="middle" fill="#10B981" font-size="13" font-family="JetBrains Mono, monospace">244.0 g</text>
+                </svg>
+                <span class="slot-filename">assets/prototype-scale-244g.jpg</span>
+              </div>
+              <div class="gallery-meta">
+                <h4>04. Physical SLA/MJF Prototype &amp; Scale Proof</h4>
+                <p>Assembled 3D-printed chassis with dummy internals sitting under 249.0 g on a calibrated digital scale + Rev-1 fixes.</p>
+                <label class="upload-chip">
+                  Preview Local Image
+                  <input type="file" accept="image/*" class="slot-file-input" data-target="slot-preview-3" hidden />
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Injection Molding DFM, 3-Mold Strategy & First-Principles Checks -->
+    <section id="dfm-tooling" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 / TOOLING STRATEGY &amp; FIRST-PRINCIPLES ENGINEERING</span>
+          <h2>India-Viable 4-Mold All-Polymer DFM &amp; Analytical Checks</h2>
+          <p class="section-lead">
+            Replacing flat carbon plates with sculpted polymer arms elevates consumer aesthetics and eliminates messy wire routing.
+            VAYU-249 stays tooling-lean with <strong>4 strictly 2-plate open-and-shut injection molds</strong> (zero expensive sliders) at ₹8–10 Lakh total Indian tooling capex.
+          </p>
+        </div>
+
+        <div class="dfm-grid">
+          <article class="glass-card dfm-card">
+            <div class="dfm-top">
+              <span class="mono-tag cyan">MOLD 01 // PA66-GF30</span>
+              <span class="mono-tag">2-PLATE · ZERO SLIDERS</span>
+            </div>
+            <h3>Central Lower Hub &amp; Spine</h3>
+            <p>1.5 mm nominal floor with 0.85 mm intersecting structural ribs and integrated bottom labyrinth dust lip. Keyed arm pockets house dual M2 bosses and concealed wire entry channels.</p>
+            <ul class="dfm-list">
+              <li>Draft: <strong>1.5°–2.0°</strong> on vertical ribs &amp; arm pockets</li>
+              <li>Bosses: Cored M2 brass insert bosses with 3× gussets</li>
+            </ul>
+          </article>
+
+          <article class="glass-card dfm-card">
+            <div class="dfm-top">
+              <span class="mono-tag cyan">MOLD 02 // PC/ABS</span>
+              <span class="mono-tag">2-PLATE · SHUT-OFF VENT</span>
+            </div>
+            <h3>Class-A Top Aero Canopy</h3>
+            <p>1.15 mm thin-wall shell with 0.65 mm internal stiffening ribs (0.56×t ratio) to prevent A-surface sink marks. Front NACA scoop &amp; rear grille molded via core/cavity shut-offs.</p>
+            <ul class="dfm-list">
+              <li>Draft: <strong>3.0°</strong> on matte-textured Class-A outer shell</li>
+              <li>Access: Tool-less cantilever snap-fit top hatch</li>
+            </ul>
+          </article>
+
+          <article class="glass-card dfm-card">
+            <div class="dfm-top">
+              <span class="mono-tag cyan">MOLD 03 // PA66-GF30</span>
+              <span class="mono-tag">2-PLATE · FAMILY MOLD</span>
+            </div>
+            <h3>Battery Cradle &amp; Retention Clip</h3>
+            <p>Lightweight 1.2 mm battery saddle paired with a silicone friction pad for repeatable CG placement. Small enough to run as a low-cost insert/family cavity.</p>
+            <ul class="dfm-list">
+              <li>Mass: <strong>4.5 g</strong> incl. silicone pad &amp; light strap</li>
+              <li>Total 4-Mold India Capex: <strong>₹8–10 Lakh</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Mold 04 Featured Sculpted Arm Architecture -->
+        <div class="pivot-banner" style="margin-top: 1.15rem;">
+          <div class="pivot-badge">MOLD 04 // PA66-CF30 (30% CARBON-FIBER REINFORCED NYLON) · 2-PLATE FAMILY MOLD</div>
+          <div class="pivot-content">
+            <div>
+              <h3>Sculpted X-Ribbed U-Channel Aero Arms (Front + Rear Family Cavities)</h3>
+              <p>
+                Flat plastic bends like a ruler — so VAYU-249 uses an <strong>inverted U-channel cross-section</strong> (<code>10.5 × 9.5 mm</code> at hub root tapering to <code>6.5 × 8.0 mm</code> at motor pod, <code>1.2 mm</code> wall) stiffened internally by <strong>45° diagonal X-truss ribs</strong> (<code>0.70 mm</code> thick, <code>1.5°</code> draft).
+                Because the U-channel opens downward, the mold pulls cleanly in 2 plates with <strong>zero side-actions</strong> while creating an enclosed underside conduit that completely hides motor wires.
+              </p>
+            </div>
+            <div class="pivot-metrics">
+              <div class="pm-item">
+                <span class="pm-new">6.0 g / arm</span>
+              </div>
+              <span class="pm-caption">₹120 unit cost · Sacrificial crash fuse</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 First-Principles Engineering Verification Cards -->
+        <div class="checks-grid">
+          <article class="check-card">
+            <span class="check-badge pass">VERIFIED · STRAIN &lt; 3.5%</span>
+            <h4>1. Cantilever Snap-Fit Deflection Check</h4>
+            <p class="formula-box">ε = (1.5 · t · y) / L² &nbsp;→&nbsp; 2.9% &lt; 5.0% PC/ABS Yield</p>
+            <p>
+              Sized the tool-less service hatch cantilever arm (<code>L = 11.5 mm</code>, base thickness <code>t = 1.05 mm</code>, undercut deflection <code>y = 0.75 mm</code>) with a 2:1 tapered root so repeated field battery/USB opening stays well inside elastic fatigue limits.
+            </p>
+          </article>
+
+          <article class="check-card">
+            <span class="check-badge pass">VERIFIED · 3.8× STIFFER (E·I)</span>
+            <h4>2. PA66-CF30 X-Ribbed U-Channel Stiffness</h4>
+            <p class="formula-box">I ≈ 340 mm⁴ · E·I ≈ 6,120 GPa·mm⁴ (3.8× vs 3.5mm Carbon)</p>
+            <p>
+              A flat <code>3.5 mm</code> plain plastic arm fails (&lt; 70 Hz), but increasing section height to <code>10.5 mm</code> cubes moment of inertia (<code>I ∝ h³</code>). With <code>PA66-CF30</code> (<code>E ≈ 18 GPa</code>) + 45° X-ribs, bending stiffness beats flat <code>3.5 mm</code> carbon (<code>~1,600 GPa·mm⁴</code>) at the exact same <code>6.0 g</code> mass — while acting as a ₹120–₹199 sacrificial crash fuse.
+            </p>
+          </article>
+
+          <article class="check-card">
+            <span class="check-badge warn">CRITICAL RAIL · 3.1–13V MAX</span>
+            <h4>3. 4S → 9V/5V BEC VTX Protection</h4>
+            <p class="formula-box">4S LiPo (16.8 V) &gt; 13.0 V VTX Max &nbsp;→&nbsp; Regulated BEC Only</p>
+            <p>
+              Walksnail Avatar Mini 1S Lite (V3) caps at <strong>13.0 V (3S)</strong>. Wiring architecture mandates feeding the VTX strictly from the AIO FC’s filtered <strong>9V or 5V (≥2A) BEC pad</strong> — protecting the digital link during 4S voltage spikes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive 1D Tolerance Stack-Up & GD&T -->
+    <section id="tolerance" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 / TOLERANCE STACK-UP &amp; ASME Y14.5 GD&amp;T</span>
+          <h2>60-Second Arm Swap: 1D Tolerance Stack-Up</h2>
+          <p class="section-lead">
+            For field-swappable molded arms to slide smoothly into an injection-molded <code>PA66-GF30</code> pocket
+            without binding <em>or</em> rattling, the slot clearance must survive glass/carbon-filled nylon shrinkage variation.
+          </p>
+        </div>
+
+        <div class="tol-grid">
+          <div class="glass-card tol-calc-card">
+            <h3>Interactive Clearance Stack-Up Calculator</h3>
+            <div class="tol-inputs">
+              <div class="tol-field">
+                <label for="tol-slot-nom">PA66-GF30 Hub Pocket Width (mm)</label>
+                <div class="input-pair">
+                  <input type="number" id="tol-slot-nom" step="0.01" value="10.00" min="8" max="15" />
+                  <span>±</span>
+                  <input type="number" id="tol-slot-tol" step="0.01" value="0.08" min="0.01" max="0.5" />
+                </div>
+              </div>
+              <div class="tol-field">
+                <label for="tol-arm-nom">PA66-CF30 Molded Arm Root Width (mm)</label>
+                <div class="input-pair">
+                  <input type="number" id="tol-arm-nom" step="0.01" value="9.80" min="8" max="15" />
+                  <span>±</span>
+                  <input type="number" id="tol-arm-tol" step="0.01" value="0.08" min="0.01" max="0.5" />
+                </div>
+              </div>
+            </div>
+
+            <div class="tol-results">
+              <div class="tr-box">
+                <span>Nominal Gap</span>
+                <strong id="tr-nom">0.20 mm</strong>
+              </div>
+              <div class="tr-box">
+                <span>Worst-Case Min</span>
+                <strong id="tr-min" class="accent-green">+0.04 mm</strong>
+              </div>
+              <div class="tr-box">
+                <span>Worst-Case Max</span>
+                <strong id="tr-max">+0.36 mm</strong>
+              </div>
+              <div class="tr-box">
+                <span>RSS (3σ) Range</span>
+                <strong id="tr-rss">0.09 – 0.31 mm</strong>
+              </div>
+            </div>
+
+            <div class="tol-verdict is-pass" id="tr-verdict">
+              PASS — Guaranteed positive clearance (+0.04 mm min). Arm never binds during 60s field swap; rotational load is reacted by dual M2 bolts + shoulder step.
+            </div>
+          </div>
+
+          <div class="glass-card gdt-card">
+            <h3>Lower Hub Production Datum Scheme (ASME Y14.5)</h3>
+            <div class="datum-list">
+              <div class="datum-item">
+                <span class="datum-box">A</span>
+                <div>
+                  <strong>Primary Datum [A]: Central Stack Mounting Plane</strong>
+                  <p>Flatness <code>0.08 mm</code> — establishes squareness for the 25.5×25.5 AIO gyro reference.</p>
+                </div>
+              </div>
+              <div class="datum-item">
+                <span class="datum-box">B</span>
+                <div>
+                  <strong>Secondary Datum [B]: Front-Right M2 Stack Boss</strong>
+                  <p>Locks XY translation from the central avionics axis.</p>
+                </div>
+              </div>
+              <div class="datum-item">
+                <span class="datum-box">C</span>
+                <div>
+                  <strong>Tertiary Datum [C]: Rear Centerline Pin</strong>
+                  <p>Fixes yaw orientation so all 4 arm pockets hold <code>⌖ Ø0.10 | A | B | C</code> true position.</p>
+                </div>
+              </div>
+            </div>
+            <div class="gdt-note">
+              <strong>Why this matters:</strong> Without consistent arm-slot true position and flatness on Datum A, motor thrust vectors tilt relative to the FC gyro, causing yaw drift and hot motors.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Filterable India-First BOM -->
+    <section id="bom" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">06 / INDIA-FIRST SOURCING &amp; COST ARCHITECTURE</span>
+          <h2>Bill of Materials (5,000-Unit Target Costing)</h2>
+          <p class="section-lead">
+            Every electronic component is freely importable or stocked by domestic Indian vendors (Robu, Quadkart, Drkstore),
+            paired with Indian 2-plate injection molding for an all-polymer consumer aesthetic.
+          </p>
+        </div>
+
+        <div class="bom-toolbar">
+          <div class="filter-pills" id="bom-filters">
+            <button type="button" class="filter-btn is-active" data-filter="all">All Subsystems (13)</button>
+            <button type="button" class="filter-btn" data-filter="mechanical">Mechanical Chassis (6)</button>
+            <button type="button" class="filter-btn" data-filter="electronics">Electronics &amp; Propulsion (7)</button>
+          </div>
+          <div class="bom-cost-summary">
+            <span>Est. Unit BOM (5k vol): <strong class="accent-cyan">~₹17,480</strong></span>
+            <span>Target Retail: <strong>₹29,999</strong></span>
+          </div>
+        </div>
+
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Part / Component</th>
+                  <th>Category</th>
+                  <th>Process / Sourcing</th>
+                  <th class="num">Mass (g)</th>
+                  <th class="num">Est. Unit Cost (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="bom-table-body">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-mark">V249</span>
+        <strong>VAYU-249 Hardware Case Study</strong>
+        <p class="footer-sub">
+          Designed &amp; documented by <strong>Lalit Kumar</strong> — Mechanical Product Design Engineer (Plastics, DFM/DFA, GD&amp;T, Siemens NX &amp; Teamcenter).
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/-lalit/" target="_blank" rel="noopener noreferrer" class="btn-primary">Connect on LinkedIn ↗</a>
+        <a href="#top" class="btn-outline-sm">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

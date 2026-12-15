@@ -1,0 +1,17 @@
+# Reference PDFs & third-party books (~28 MB)
+Books/
+others/
+
+# Heavy third-party reference CAD meshes (~16.5 MB)
+CAD FILES/DJI_avata2 3D model. Realsize.stl
+CAD FILES/nx files/Dji avata 2.prt
+
+# Siemens NX, Office & OS temporary files
+*.syslog
+*.log
+*.lck
+*.bak
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
