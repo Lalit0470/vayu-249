@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAYU-249 — Five-Inch Power. Featherweight Freedom.</title>
+  <meta name="description" content="Meet VAYU-249 — India's sub-250g DGCA Nano-exempt 5-inch consumer FPV drone with Walksnail HD optics, NACA ram-air cooling, dust-sealed architecture, and 60-second solder-free arm swaps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Top Nav -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand" aria-label="VAYU-249 Home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M4 9.5L14 5L24 9.5L14 14L4 9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M6.5 14L14 17.5L21.5 14" stroke="#22C7F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9 19L14 21.5L19 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          </svg>
+        </span>
+        <span class="brand-name">VAYU <span class="brand-num">249</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#anatomy">Anatomy</a>
+        <a href="#built-for-india">Built for India</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#editions">Editions</a>
+        <a href="#specs">Specs</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="nano-pill" title="All-Up Weight strictly under 249.0g DGCA Nano limit">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>244.0 g &middot; Nano Legal</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="bnf">
+          Reserve &middot; &#8377;29,999
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#overview">Overview</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#built-for-india">Built for India</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#editions">Editions</a>
+      <a href="#specs">Specs</a>
+      <button type="button" class="btn btn-primary btn-full" data-open-modal="bnf">Reserve &middot; &#8377;29,999</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb orb-center"></div>
+        <div class="ambient-orb orb-left"></div>
+        <div class="ambient-orb orb-right"></div>
+        <div class="hero-grid-lines"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            SUB-250G DGCA NANO CLASS &nbsp;&middot;&nbsp; ENGINEERED IN INDIA
+          </div>
+          <h1 class="hero-title">
+            Five-inch power.<br />
+            <span class="gradient-text">Featherweight freedom.</span>
+          </h1>
+          <p class="hero-subtitle">
+            VAYU-249 packs 5-inch FPV dynamics, Walksnail HD cinema, and 60-second field repairs into a dust-sealed 244&nbsp;g shell.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-modal="bnf">
+              Configure &amp; Reserve
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="#anatomy" class="btn btn-ghost btn-lg">
+              Explore Anatomy
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="hero-stage">
+          <div class="hero-glow-ring" aria-hidden="true"></div>
+          <div class="hero-image-wrap" id="hero-parallax">
+            <img
+              src="assets/vayu-249-plastic-arms-hero.png"
+              alt="VAYU-249 Sub-250g 5-inch FPV drone in matte slate finish with cyan aerodynamic accent line"
+              class="hero-drone-img"
+              width="1408"
+              height="768"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Floating Telemetry Strip -->
+        <div class="telemetry-bar" role="region" aria-label="Key specifications">
+          <div class="telemetry-item">
+            <span class="telemetry-value">244.0<small>g</small></span>
+            <span class="telemetry-label">DGCA Nano Exempt</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">155&deg;<small>HD</small></span>
+            <span class="telemetry-label">Prop-Free Walksnail FOV</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">60<small>sec</small></span>
+            <span class="telemetry-label">Solder-Free Arm Swap</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">45&deg;<small>C</small></span>
+            <span class="telemetry-label">NACA Ram-Air Cooled</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Manifesto Section -->
+    <section class="manifesto section-pad" id="manifesto">
+      <div class="container">
+        <p class="manifesto-kicker reveal">WHY VAYU-249</p>
+        <div class="manifesto-lines" id="manifesto-lines">
+          <p class="manifesto-line">India shouldn&rsquo;t have to choose between overpriced grey-market imports and fragile exposed-board DIY rigs.</p>
+          <p class="manifesto-line">We engineered a consumer-grade 5-inch flyer from the ground up&mdash;dust-sealed for unpaved trails, ram-air cooled for 45&deg;C summers, and repairable in sixty seconds.</p>
+          <p class="manifesto-line">Strictly legal under 250&nbsp;g. Starting at <span class="text-cyan">&#8377;29,999</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Exploded Anatomy Explorer -->
+    <section class="anatomy section-pad" id="anatomy">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-eyebrow">INSIDE THE AIRFRAME</p>
+            <h2 class="section-title">Precision-packed.<br />Zero wasted grams.</h2>
+          </div>
+          <div class="anatomy-controls">
+            <div class="segmented-control" role="tablist" aria-label="Airframe view mode">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-anatomy-mode="polymer">
+                All-Polymer (Production)
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-anatomy-mode="carbon">
+                Carbon Prototype
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-anatomy-mode="assembled">
+                Assembled View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="anatomy-layout reveal">
+          <div class="anatomy-stage-card">
+            <div class="anatomy-stage-meta">
+              <span class="mono-badge" id="anatomy-view-tag">EXPLODED &middot; 4-MOLD ARCHITECTURE</span>
+              <span class="mono-hint">Select a pin to inspect subsystem</span>
+            </div>
+
+            <div class="anatomy-stage" id="anatomy-stage">
+              <img
+                id="anatomy-img-polymer"
+                class="anatomy-img is-active"
+                src="assets/vayu-249-plastic-arms-exploded-partsplit.png"
+                alt="Exploded view of VAYU-249 all-polymer production airframe with sculpted PA66-CF30 arms"
+                width="1408"
+                height="768"
+              />
+              <img
+                id="anatomy-img-carbon"
+                class="anatomy-img"
+                src="assets/vayu-249-concept-exploded.png"
+                alt="Exploded view of VAYU-249 early carbon prototype architecture"
+                width="1408"
+                height="768"
+              />
+              <img
+                id="anatomy-img-assembled"
+                class="anatomy-img"
+                src="assets/vayu-249-plastic-arms-hero.png"
+                alt="Assembled VAYU-249 production drone"
+                width="1408"
+                height="768"
+              />
+
+              <!-- Hotspot Pins Layer (synced via JS for exact coordinates per mode) -->
+              <div class="hotspot-layer" id="hotspot-layer" aria-label="Component hotspots"></div>
+            </div>
+          </div>
+
+          <!-- HUD Inspector Card -->
+          <aside class="inspector-card" id="inspector-card" aria-live="polite">
+            <div class="inspector-top">
+              <span class="inspector-index" id="insp-index">01 / 06</span>
+              <span class="inspector-mass" id="insp-mass">10.5 g</span>
+            </div>
+            <p class="inspector-cat" id="insp-cat">AERO SHELL &middot; MOLD 02</p>
+            <h3 class="inspector-title" id="insp-title">Class-A PC/ABS Aero Canopy</h3>
+            <p class="inspector-desc" id="insp-desc">
+              A 1.15&nbsp;mm injection-molded outer shell with an integrated NACA hood scoop guides cool intake air directly into the internal electronics bay while keeping the M10 GPS radio-transparent.
+            </p>
+            <div class="inspector-specs" id="insp-specs">
+              <span class="spec-chip">1.15 mm wall</span>
+              <span class="spec-chip">PC/ABS Class-A</span>
+              <span class="spec-chip">NACA Intake</span>
+            </div>
+
+            <div class="inspector-nav">
+              <button type="button" class="nav-circle-btn" id="insp-prev" aria-label="Previous component">
+                &larr;
+              </button>
+              <div class="inspector-dots" id="insp-dots" role="tablist" aria-label="Jump to component"></div>
+              <button type="button" class="nav-circle-btn" id="insp-next" aria-label="Next component">
+                &rarr;
+              </button>
+            </div>
+
+            <div class="inspector-footnote">
+              <span>All 4 molded parts pull in simple 2-plate tooling&mdash;no side-actions.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Grid: Engineered for Indian Skies -->
+    <section class="bento-section section-pad" id="built-for-india">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="section-eyebrow">BUILT FOR INDIAN SKIES</p>
+          <h2 class="section-title">Solved where ordinary drones fail.</h2>
+          <p class="section-subtitle">
+            Heatwaves, dusty launch sites, strict Nano weight laws, and painful crash repairs&mdash;each turned into a signature hardware advantage.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Row 1, Card 1 (span 7): 45°C Thermal Ram-Air Tunnel -->
+          <article class="bento-card bento-span-7 bento-thermal reveal">
+            <div class="bento-card-head">
+              <div>
+                <span class="card-tag">THERMAL ARCHITECTURE</span>
+                <h3>45&deg;C Ram-Air Cooling Tunnel</h3>
+              </div>
+              <div class="temp-toggle" role="group" aria-label="Ambient temperature simulation">
+                <button type="button" class="temp-btn" data-temp="30">30&deg;C Mild</button>
+                <button type="button" class="temp-btn is-active" data-temp="45">45&deg;C Peak</button>
+              </div>
+            </div>
+            <p class="bento-desc">
+              A forward NACA scoop forces high-velocity air through a 4.0&nbsp;mm duct directly over the Walksnail VTX heatsink and 40A AIO MOSFETs, preventing summer video throttling.
+            </p>
+            <div class="canvas-stage">
+              <canvas id="airflow-canvas" aria-label="Animated ram-air cooling flow across internal electronics"></canvas>
+              <div class="canvas-hud">
+                <div class="hud-metric">
+                  <span class="hud-k">AMBIENT</span>
+                  <span class="hud-v" id="sim-ambient">45&deg;C</span>
+                </div>
+                <div class="hud-metric">
+                  <span class="hud-k">VTX CORE</span>
+                  <span class="hud-v accent-cyan" id="sim-vtx">64&deg;C</span>
+                </div>
+                <div class="hud-metric">
+                  <span class="hud-k">STATUS</span>
+                  <span class="hud-v status-ok" id="sim-status">NO THROTTLE</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 1, Card 2 (span 5): 60-Second Solder-Free Crash Swap -->
+          <article class="bento-card bento-span-5 bento-swap reveal">
+            <div class="bento-card-head">
+              <div>
+                <span class="card-tag">FIELD REPAIRABILITY</span>
+                <h3>60-Second Arm Swap</h3>
+              </div>
+              <span class="timer-badge" id="swap-timer">00:18</span>
+            </div>
+            <p class="bento-desc">
+              Every sculpted <code>PA66-CF30</code> arm acts as a <strong>&#8377;199 sacrificial fuse</strong>. Swap a damaged arm trailsides with a single hex driver&mdash;zero soldering iron required.
+            </p>
+
+            <div class="swap-stepper" role="tablist" aria-label="Arm swap steps">
+              <button type="button" class="swap-step is-active" data-swap-step="0" role="tab" aria-selected="true">
+                <span class="step-num">01</span>
+                <div class="step-copy">
+                  <strong>Unbolt 2&times; M2 screws</strong>
+                  <span>Pull the keyed root pocket straight out of the lower hub.</span>
+                </div>
+              </button>
+              <button type="button" class="swap-step" data-swap-step="1" role="tab" aria-selected="false">
+                <span class="step-num">02</span>
+                <div class="step-copy">
+                  <strong>Unplug 3-pin connector</strong>
+                  <span>Detach the internal quick-disconnect motor lead hidden inside the channel.</span>
+                </div>
+              </button>
+              <button type="button" class="swap-step" data-swap-step="2" role="tab" aria-selected="false">
+                <span class="step-num">03</span>
+                <div class="step-copy">
+                  <strong>Snap &#8377;199 arm &amp; fly</strong>
+                  <span>Seat the spare arm, torque twin M2 bolts, and launch again in under a minute.</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="swap-compare">
+              <div class="compare-pill good">
+                <span>VAYU-249</span>
+                <strong>~60 sec</strong>
+              </div>
+              <div class="compare-pill muted">
+                <span>Typical DIY 5&Prime;</span>
+                <strong>2+ hrs soldering</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2, Card 3 (span 4): Legal Sub-250g Nano Scale -->
+          <article class="bento-card bento-span-4 bento-weight reveal" id="weight-card">
+            <span class="card-tag">DGCA NANO COMPLIANCE</span>
+            <h3>Strictly under the cliff.</h3>
+            <div class="scale-display">
+              <span class="scale-number" id="scale-counter">244.0</span>
+              <span class="scale-unit">g</span>
+            </div>
+            <p class="scale-caption">All-Up Weight with 4S 750mAh pack &mdash; <strong>+5.0&nbsp;g safety margin</strong> below India&rsquo;s 250&nbsp;g Nano threshold.</p>
+            <div class="weight-bars">
+              <div class="wbar-row">
+                <div class="wbar-label">
+                  <span>VAYU-249</span>
+                  <span class="text-cyan">244.0 g &middot; Nano</span>
+                </div>
+                <div class="wbar-track">
+                  <div class="wbar-fill fill-vayu" style="width: 39.3%;"></div>
+                  <div class="wbar-limit" style="left: 40.2%;" title="249g DGCA Nano Ceiling"></div>
+                </div>
+              </div>
+              <div class="wbar-row">
+                <div class="wbar-label">
+                  <span>Typical 5&Prime; Freestyle</span>
+                  <span>620 g &middot; Micro</span>
+                </div>
+                <div class="wbar-track">
+                  <div class="wbar-fill fill-other" style="width: 100%;"></div>
+                  <div class="wbar-limit" style="left: 40.2%;" title="249g DGCA Nano Ceiling"></div>
+                </div>
+              </div>
+            </div>
+            <span class="wbar-legend">Dashed line: 249.0 g DGCA Nano Exemption Limit</span>
+          </article>
+
+          <!-- Row 2, Card 4 (span 4): Dust & Dew Labyrinth Seal -->
+          <article class="bento-card bento-span-4 bento-seal reveal">
+            <span class="card-tag">ALL-TERRAIN PROTECTION</span>
+            <h3>Dust &amp; dew labyrinth seal.</h3>
+            <p class="bento-desc">
+              An interlocking perimeter lip around the <code>PA66-GF30</code> lower hub creates a tortuous barrier that blocks prop-wash silt, dry grass dust, and morning dew from shorting the FC gyro and ESC.
+            </p>
+            <div class="seal-diagram" aria-hidden="true">
+              <svg viewBox="0 0 320 130" width="100%" height="130">
+                <defs>
+                  <linearGradient id="lip-glow" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#22C7F0" stop-opacity="0.1" />
+                    <stop offset="50%" stop-color="#22C7F0" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#22C7F0" stop-opacity="0.1" />
+                  </linearGradient>
+                </defs>
+                <!-- Lower hub base -->
+                <path d="M24 94 H296 V112 H24 Z" fill="#182130" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+                <path d="M56 64 H72 V94 H56 Z" fill="#182130" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+                <path d="M248 64 H264 V94 H248 Z" fill="#182130" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+                <!-- Upper canopy shell interlocking into labyrinth -->
+                <path d="M36 28 H284 V52 H270 V78 H258 V52 H62 V78 H50 V52 H36 Z" fill="#222E40" stroke="rgba(34,199,240,0.45)" stroke-width="1.2" />
+                <!-- Internal protected PCB -->
+                <rect x="108" y="72" width="104" height="10" rx="2" fill="#0F2A2E" stroke="#10B981" stroke-width="1" />
+                <text x="160" y="65" text-anchor="middle" fill="#9AE6B4" font-size="8.5" font-family="JetBrains Mono, monospace">SEALED AIO / GYRO BAY</text>
+                <!-- Deflected silt arrows -->
+                <path d="M12 68 L42 68 L42 84" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3 2" />
+                <circle cx="16" cy="68" r="2.2" fill="#F59E0B" />
+                <circle cx="26" cy="68" r="1.8" fill="#F59E0B" opacity="0.7" />
+                <path d="M308 68 L278 68 L278 84" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3 2" />
+                <circle cx="304" cy="68" r="2.2" fill="#F59E0B" />
+                <circle cx="294" cy="68" r="1.8" fill="#F59E0B" opacity="0.7" />
+                <line x1="24" y1="94" x2="296" y2="94" stroke="url(#lip-glow)" stroke-width="1.2" />
+                <text x="160" y="106" text-anchor="middle" fill="#94A3B8" font-size="7.5" font-family="JetBrains Mono, monospace">PA66-GF30 LOWER HUB FLOOR</text>
+                <text x="160" y="43" text-anchor="middle" fill="#CBD5E1" font-size="7.5" font-family="JetBrains Mono, monospace">PC/ABS CLASS-A CANOPY</text>
+              </svg>
+            </div>
+            <div class="seal-stat-row">
+              <span><strong>Zero</strong> exposed ESC pads</span>
+              <span><strong>3.8&times;</strong> stiffer arm rib section</span>
+            </div>
+          </article>
+
+          <!-- Row 2, Card 5 (span 4): 155° Prop-Free Cinema Viewfinder -->
+          <article class="bento-card bento-span-4 bento-fov reveal">
+            <span class="card-tag">WALKSNAIL HD OPTICS</span>
+            <h3>155&deg; prop-free cinema.</h3>
+            <p class="bento-desc">
+              Deadcat arm geometry widens the front prop corridor to <strong>57.0&nbsp;mm</strong>, keeping spinning blades completely out of frame on every climb and dive.
+            </p>
+            <div class="viewfinder">
+              <img src="assets/vayu-action-flight.jpg" alt="Wide unobstructed aerial view representing VAYU-249 155-degree prop-free framing" class="viewfinder-bg" />
+              <div class="vf-overlay">
+                <div class="vf-corners" aria-hidden="true">
+                  <span class="c tl"></span>
+                  <span class="c tr"></span>
+                  <span class="c bl"></span>
+                  <span class="c br"></span>
+                </div>
+                <div class="vf-top">
+                  <span class="vf-rec"><span class="rec-dot"></span>REC &middot; 1080P 60</span>
+                  <span>16.2V 4S</span>
+                </div>
+                <div class="vf-cross" aria-hidden="true">+</div>
+                <div class="vf-bottom">
+                  <span>FOV 155&deg; CLEAN</span>
+                  <span>SAT 18 &middot; RTH</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinematic Commercial Gallery -->
+    <section class="gallery section-pad" id="gallery">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-eyebrow">IN THE FRAME</p>
+            <h2 class="section-title">Sculpted to fly.<br />Built to be seen.</h2>
+          </div>
+          <p class="gallery-intro">
+            Every surface line balances aerodynamic airflow, RF transparency, and crash resilience inside a sleek matte-slate silhouette.
+          </p>
+        </div>
+
+        <figure class="gallery-hero reveal">
+          <div class="gallery-media gallery-media-wide">
+            <img
+              src="assets/vayu-action-flight.jpg"
+              alt="VAYU-249 slicing low over sunlit Himalayan mountain ridges at golden hour"
+              loading="lazy"
+              width="1408"
+              height="768"
+            />
+            <div class="gallery-scrim"></div>
+            <figcaption class="gallery-caption">
+              <span class="caption-tag">HIGH-ALTITUDE FLIGHT</span>
+              <strong>Built for high-altitude clarity.</strong>
+              <p>From dusty Rajasthan dunes to crisp Ladakh ridges, the 214.6&nbsp;mm Deadcat platform stays locked in.</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <div class="gallery-duo">
+          <figure class="gallery-card reveal">
+            <div class="gallery-media">
+              <img
+                src="assets/vayu-naca-macro.jpg"
+                alt="Macro close-up of the VAYU-249 matte slate NACA ram-air hood scoop, cyan pinstripe, and Walksnail camera lens"
+                loading="lazy"
+                width="1408"
+                height="768"
+              />
+              <div class="gallery-scrim subtle"></div>
+              <figcaption class="gallery-caption compact">
+                <span class="caption-tag">AERODYNAMIC OPTICS</span>
+                <strong>NACA cooling meets TPU armor.</strong>
+                <p>Micro-textured PC/ABS canopy channels airflow behind the shock-mounted glass FPV lens.</p>
+              </figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-card reveal">
+            <div class="gallery-media">
+              <img
+                src="assets/vayu-kit-flatlay.jpg"
+                alt="Minimalist overhead studio flatlay of the VAYU-249 drone with 4S battery, spare polymer arms, propellers, hex driver, and carry case"
+                loading="lazy"
+                width="1408"
+                height="768"
+              />
+              <div class="gallery-scrim subtle"></div>
+              <figcaption class="gallery-caption compact">
+                <span class="caption-tag">IN THE BOX</span>
+                <strong>Zero hidden tooling.</strong>
+                <p>Includes 2&times; spare PA66-CF30 arms, spare bi-blade props, precision titanium hex driver, and clamshell case.</p>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editions & Value Comparison -->
+    <section class="editions section-pad" id="editions">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="section-eyebrow">EDITIONS &amp; PRICING</p>
+          <h2 class="section-title">Choose your flight kit.</h2>
+          <p class="section-subtitle">
+            Honest Indian pricing with freely importable COTS internals and &#8377;199 domestic spare arms.
+          </p>
+        </div>
+
+        <div class="editions-grid reveal">
+          <!-- BNF Edition -->
+          <article class="edition-card">
+            <div class="edition-head">
+              <span class="edition-badge">PILOT EDITION</span>
+              <h3>VAYU-249 BNF</h3>
+              <p class="edition-tagline">Pair directly with your existing ELRS 2.4&nbsp;GHz radio &amp; Walksnail HD goggles.</p>
+            </div>
+            <div class="edition-price">
+              <span class="price-amt">&#8377;29,999</span>
+              <span class="price-note">Est. India Launch MSRP</span>
+            </div>
+            <ul class="edition-list">
+              <li>VAYU-249 Drone (244.0&nbsp;g, DGCA Nano Ready)</li>
+              <li>Walksnail Avatar Mini 1S Lite V3 HD Kit</li>
+              <li>2&times; Spare PA66-CF30 Sculpted Aero Arms</li>
+              <li>2&times; Sets of 5&Prime; Ultralight Bi-Blade Props</li>
+              <li>Precision Titanium M2 Hex Driver</li>
+              <li>Molded Charcoal EVA Carry Case</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full" data-open-modal="bnf">
+              Configure BNF &rarr;
+            </button>
+          </article>
+
+          <!-- Creator Combo (Popular) -->
+          <article class="edition-card is-featured">
+            <div class="featured-ribbon">MOST POPULAR</div>
+            <div class="edition-head">
+              <span class="edition-badge cyan">READY TO FLY</span>
+              <h3>VAYU-249 Creator Combo</h3>
+              <p class="edition-tagline">Everything you need to unbox, bind, and capture cinema-grade HD flight on day one.</p>
+            </div>
+            <div class="edition-price">
+              <span class="price-amt">&#8377;59,999</span>
+              <span class="price-note">Complete RTF Bundle</span>
+            </div>
+            <ul class="edition-list">
+              <li>Everything in the <strong>VAYU-249 BNF</strong> box</li>
+              <li>Walksnail Avatar Goggles L (Digital HD)</li>
+              <li>RadioMaster Pocket ELRS 2.4&nbsp;GHz Controller</li>
+              <li>2&times; 4S 750mAh High-C LiPo Packs (up to 30&nbsp;min)</li>
+              <li>Hota T6 Compact Smart Balance Charger</li>
+              <li>Reinforced Hard Travel Case</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full" data-open-modal="combo">
+              Configure Creator Combo &rarr;
+            </button>
+          </article>
+        </div>
+
+        <!-- Scannable Value Comparison Strip -->
+        <div class="compare-strip reveal" role="region" aria-label="Market comparison">
+          <div class="compare-strip-head">
+            <span class="mono-badge">INDIA MARKET BENCHMARK</span>
+            <span>Why VAYU-249 wins on legality, uptime, and total cost of ownership</span>
+          </div>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Est. India Price</th>
+                  <th>Weight &amp; Class</th>
+                  <th>Import &amp; Parts</th>
+                  <th>Crash Arm Repair</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-vayu">
+                  <td><strong>VAYU-249</strong></td>
+                  <td class="text-cyan"><strong>&#8377;29,999</strong></td>
+                  <td><span class="pill-ok">244 g &middot; Nano Legal</span></td>
+                  <td>Domestic 4-mold + legal COTS</td>
+                  <td><strong>60 sec</strong> &middot; &#8377;199 bolt-on</td>
+                </tr>
+                <tr>
+                  <td>Grey-Market Avata 2</td>
+                  <td>&#8377;1,10,000&ndash;1,40,000+</td>
+                  <td>377 g &middot; Micro (UIN req.)</td>
+                  <td><span class="pill-warn">Prohibited CBU import</span></td>
+                  <td>Proprietary / depot repair</td>
+                </tr>
+                <tr>
+                  <td>Typical DIY 5&Prime; Quad</td>
+                  <td>&#8377;35,000&ndash;80,000+</td>
+                  <td>550&ndash;700 g &middot; Micro</td>
+                  <td>Exposed PCBs, dust-prone</td>
+                  <td>2+ hrs soldering required</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expandable Precision Specs Accordion -->
+    <section class="specs section-pad" id="specs">
+      <div class="container specs-container">
+        <div class="section-header-center reveal">
+          <p class="section-eyebrow">TECHNICAL SPECIFICATIONS</p>
+          <h2 class="section-title">Precision down to the decimal.</h2>
+        </div>
+
+        <div class="accordion reveal" id="specs-accordion">
+          <div class="acc-item is-open">
+            <button type="button" class="acc-trigger" aria-expanded="true">
+              <span>Airframe &amp; Weight Budget</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="spec-grid">
+                <div><span>All-Up Weight (AUW)</span><strong>244.0 g (+5.0 g margin)</strong></div>
+                <div><span>Wheelbase (Diagonal)</span><strong>214.6 mm Deadcat</strong></div>
+                <div><span>Front Prop Clearance</span><strong>57.0 mm prop-to-prop corridor</strong></div>
+                <div><span>Top Canopy</span><strong>PC/ABS Class-A (1.15 mm wall, 10.5 g)</strong></div>
+                <div><span>Lower Hub &amp; Cradle</span><strong>PA66-GF30 (labyrinth dust seal, 16.0 g)</strong></div>
+                <div><span>Sculpted Aero Arms (&times;4)</span><strong>PA66-CF30 U-channel (6.0 g ea, 3.8&times; stiffer)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>Propulsion &amp; Flight Dynamics</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="spec-grid">
+                <div><span>Motors (&times;4)</span><strong>2004 2700&ndash;3000KV brushless (67.2 g set)</strong></div>
+                <div><span>Propellers (&times;4)</span><strong>5-inch ultralight bi-blade (&Oslash;127 mm, 8.8 g)</strong></div>
+                <div><span>Flight Controller + ESC</span><strong>25.5&times;25.5 mm F4/F7 40A AIO (10.0 g)</strong></div>
+                <div><span>Arm Mounting</span><strong>2&times; M2 Ti/Al bolts + 3-pin quick disconnect</strong></div>
+                <div><span>Cruise Flight Time</span><strong>12&ndash;15 minutes (4S 750mAh)</strong></div>
+                <div><span>Thermal Protection</span><strong>4.0 mm NACA forced ram-air cooling duct</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>HD Camera &amp; Digital Video</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="spec-grid">
+                <div><span>Video System</span><strong>Walksnail Avatar Mini 1S Lite Kit V3 (8.5 g)</strong></div>
+                <div><span>Field of View</span><strong>155&deg; unobstructed (zero props in frame)</strong></div>
+                <div><span>Camera Mount</span><strong>Shock-isolated TPU 95A nose pod (3.5 g)</strong></div>
+                <div><span>Power Regulation</span><strong>Regulated 9V or 5V &ge; 2A BEC (never direct 4S)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>Radio, GPS &amp; Power</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="spec-grid">
+                <div><span>Control Link</span><strong>ELRS 2.4 GHz Nano / XR1 + T-antenna (2.0 g)</strong></div>
+                <div><span>GNSS / Return-to-Home</span><strong>M10 Nano GPS under RF-clear tail (3.0 g)</strong></div>
+                <div><span>Recommended Battery</span><strong>4S 750mAh High-C LiPo (82.0 g)</strong></div>
+                <div><span>Power Connector</span><strong>Rear-deck low-profile cradle + silicone pad</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>DGCA Regulatory Compliance &amp; Tooling</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="spec-grid">
+                <div><span>India Drone Class</span><strong>DGCA Nano (&le; 250 g AUW)</strong></div>
+                <div><span>Exemption Scope</span><strong>Exempt from Type Certificate &amp; recreational RPC</strong></div>
+                <div><span>Injection Mold Strategy</span><strong>4 strictly 2-plate molds (zero side-actions)</strong></div>
+                <div><span>Tolerance Stack (Arm Root)</span><strong>+0.04 mm min clearance (WC) &middot; Zero binding</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Closing CTA Band -->
+    <section class="closing-cta section-pad">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <p class="section-eyebrow">FIRST PRODUCTION CONCEPT</p>
+          <h2>Ready for Indian skies.</h2>
+          <p>Reserve your build configuration or dive into the full Siemens NX &amp; DFM engineering dossier behind VAYU-249.</p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-modal="combo">
+              Configure &amp; Reserve &rarr;
+            </button>
+            <a href="../vayu-249/index.html" class="btn btn-ghost btn-lg">
+              Engineering Dossier &#8599;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">VAYU <span class="brand-num">249</span></span>
+        <span class="footer-note">Designed &amp; Engineered in India by Lalit Kumar</span>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#anatomy">Anatomy</a>
+        <a href="#editions">Editions</a>
+        <a href="../vayu-249/index.html">Full Engineering Case Study &#8599;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Configure & Reserve Modal -->
+  <div class="modal-backdrop" id="reserve-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close configurator">&times;</button>
+
+      <!-- Form State -->
+      <div id="modal-form-view">
+        <div class="modal-header">
+          <span class="mono-badge">BUILD CONFIGURATOR &middot; SHOWCASE DEMO</span>
+          <h2 id="modal-title">Reserve VAYU-249</h2>
+          <p>Customize your edition, canopy finish, and spare kit below.</p>
+        </div>
+
+        <div class="config-body">
+          <div class="config-group">
+            <label class="config-label">1. Select Edition</label>
+            <div class="edition-picker">
+              <button type="button" class="pick-card is-selected" data-edition="bnf">
+                <div class="pick-row">
+                  <strong>VAYU-249 BNF</strong>
+                  <span>&#8377;29,999</span>
+                </div>
+                <small>Drone, 2&times; spare arms, props, hex driver, EVA case</small>
+              </button>
+              <button type="button" class="pick-card" data-edition="combo">
+                <div class="pick-row">
+                  <strong>Creator Combo (RTF)</strong>
+                  <span>&#8377;59,999</span>
+                </div>
+                <small>Adds Goggles L, RadioMaster Pocket, 2&times; LiPos &amp; charger</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">2. Canopy Finish <span id="finish-selected-name" class="text-cyan">Stealth Slate</span></label>
+            <div class="swatch-row">
+              <button type="button" class="swatch-btn is-selected" data-finish="Stealth Slate" data-swatch="#333F4F">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #435266, #1C232E);"></span>
+                <span>Stealth Slate</span>
+              </button>
+              <button type="button" class="swatch-btn" data-finish="Himalayan Mist" data-swatch="#CBD5E1">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #E2E8F0, #94A3B8);"></span>
+                <span>Himalayan Mist</span>
+              </button>
+              <button type="button" class="swatch-btn" data-finish="Monsoon Graphite" data-swatch="#1F242B">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #2D353F, #0E1116);"></span>
+                <span>Monsoon Graphite</span>
+              </button>
+            </div>
+            <div class="finish-preview-bar" id="finish-preview-bar">
+              <span class="preview-chip" id="finish-preview-swatch"></span>
+              <span>Matched cyan pinstripe accent &middot; Bead-blasted PC/ABS Class-A shell</span>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">3. Optional Field Add-Ons</label>
+            <div class="addon-list">
+              <label class="addon-item">
+                <input type="checkbox" value="1899" data-addon-name="Extra 4S 750mAh LiPo Pack" />
+                <span class="addon-info">
+                  <strong>Extra 4S 750mAh LiPo Pack</strong>
+                  <small>+12&ndash;15 min cruise flight time</small>
+                </span>
+                <span class="addon-price">+&#8377;1,899</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="699" data-addon-name="4-Pack Spare PA66-CF30 Arms" />
+                <span class="addon-info">
+                  <strong>4-Pack Spare PA66-CF30 Arms</strong>
+                  <small>Full crash-spare set (60s bolt-on)</small>
+                </span>
+                <span class="addon-price">+&#8377;699</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="1499" data-addon-name="Reinforced Hard Travel Case" />
+                <span class="addon-info">
+                  <strong>Reinforced Hard Travel Case</strong>
+                  <small>Custom foam cutout for India travel</small>
+                </span>
+                <span class="addon-price">+&#8377;1,499</span>
+              </label>
+            </div>
+          </div>
+
+          <form id="reserve-form" class="reserve-contact">
+            <div class="input-row">
+              <div>
+                <label for="res-name">Full Name</label>
+                <input id="res-name" type="text" placeholder="Aarav Mehta" required />
+              </div>
+              <div>
+                <label for="res-email">Email Address</label>
+                <input id="res-email" type="email" placeholder="aarav@example.in" required />
+              </div>
+            </div>
+
+            <div class="modal-summary">
+              <div>
+                <span class="summary-label">Estimated Build Total</span>
+                <div class="summary-price" id="modal-total">&#8377;29,999</div>
+                <span class="nano-assurance">&#10003; 244.0 g &middot; DGCA Nano Exempt</span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">
+                Confirm Demo Reservation
+              </button>
+            </div>
+            <p class="demo-disclaimer">
+              Interactive product showcase prototype &mdash; no payment is charged and no personal data leaves your browser.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="modal-confirm-view" class="confirm-view" hidden>
+        <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+        <span class="mono-badge">SHOWCASE RESERVATION LOGGED</span>
+        <h3>You&rsquo;re on the launch list.</h3>
+        <p class="confirm-sub">Here is your simulated build configuration ID:</p>
+        <div class="confirm-id" id="confirm-id">V249-IN-4821</div>
+        <div class="confirm-summary" id="confirm-summary"></div>
+        <p class="demo-disclaimer">
+          This is an interactive consumer showcase demo &mdash; no real order or charge was placed.
+        </p>
+        <button type="button" class="btn btn-primary btn-lg" id="confirm-done">Back to Showcase</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
